@@ -1,0 +1,59 @@
+@use "../core/functions";
+@use "../core/global";
+@use "../core/theme";
+
+.table {
+  white-space: normal;
+  table-layout: auto;
+  border-spacing: 0;
+  min-width: 100%;
+  border: 0;
+
+  & thead {
+    background-color: var(--color-background-primary);
+    position: sticky;
+    z-index: 1;
+    top: 0;
+
+    & th {
+      border-color: var(--color-border-secondary-high);
+      padding: global.get-specific-value(space, l)
+        global.get-specific-value(space, s);
+      border-style: solid;
+
+      &:first-child {
+        border-width: 1px;
+      }
+
+      &:not(:first-child) {
+        border-width: 1px 1px 1px 0;
+      }
+
+      & button {
+        background-color: transparent;
+        cursor: pointer;
+        border: none;
+        padding: 0;
+      }
+    }
+  }
+
+  & tbody {
+    & tr {
+      & td {
+        padding: global.get-specific-value(space, l)
+          global.get-specific-value(space, s);
+        border-color: var(--color-border-tertiary);
+        border-style: solid;
+
+        &:first-child {
+          border-width: 0 1px 1px 1px;
+        }
+
+        &:not(:first-child) {
+          border-width: 0 1px 1px 0;
+        }
+      }
+    }
+  }
+}

@@ -1,1 +1,28 @@
 /* You can add global styles to this file, and also import other style files */
+
+// Core styles - variables and functions must come first
+@import 'app/presentation/shared/styles/core/variables';
+@import 'app/presentation/shared/styles/core/functions';
+@import 'app/presentation/shared/styles/core/mixins';
+@import 'app/presentation/shared/styles/core/theme';
+@import 'app/presentation/shared/styles/core/typography';
+@import 'app/presentation/shared/styles/core/animations';
+@import 'app/presentation/shared/styles/core/grid';
+@import 'app/presentation/shared/styles/core/utilities';
+@import 'app/presentation/shared/styles/core/global';
+
+// Component styles
+@import 'app/presentation/shared/styles/components/button';
+@import 'app/presentation/shared/styles/components/icon';
+@import 'app/presentation/shared/styles/components/tag';
+@import 'app/presentation/shared/styles/components/skeleton';
+@import 'app/presentation/shared/styles/components/form';
+@import 'app/presentation/shared/styles/components/checkbox';
+@import 'app/presentation/shared/styles/components/radio-button';
+@import 'app/presentation/shared/styles/components/switch';
+@import 'app/presentation/shared/styles/components/table';
+@import 'app/presentation/shared/styles/components/navigation-card';
+@import 'app/presentation/shared/styles/components/overlay';
+@import 'app/presentation/shared/styles/components/tooltip';
+@import 'app/presentation/shared/styles/components/slide';
+@import 'app/presentation/shared/styles/components/step';
