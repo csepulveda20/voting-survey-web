@@ -1,3 +1,4 @@
+import { DomoNowRoute } from "@shared/globals/routes";
 import { DisabledElementDirective } from "@shared/directives/disabled-element.directive";
 import {
   ChangeDetectionStrategy,
@@ -11,15 +12,18 @@ import {
   OnInit,
   signal,
   computed,
+  inject,
 } from "@angular/core";
 import { NavigationTabItemComponent } from "./navigation-tab-item/navigation-tab-item.component";
 import { NgClass, NgStyle, NgTemplateOutlet } from "@angular/common";
 import { transformBooleanInput } from "@shared/utils/transform-input";
 import { TranslatePipe } from "@shared/pipes/translate.pipe";
+import { Router } from "@angular/router";
 
 export interface NavigationTab {
   disabledElement?: boolean;
   action?: () => void;
+  redirect?: any;
   label: string;
   id?: string;
 }
@@ -40,6 +44,8 @@ export type NavigationTabType = "segmented" | "topv1" | "topv2";
 })
 export class NavigationTabComponent implements OnInit {
   @HostBinding("style.min-height") minHeight = "0";
+
+  private router = inject(Router);
 
   /**
    * Lista de items enviada como proyección
@@ -91,6 +97,17 @@ export class NavigationTabComponent implements OnInit {
 
   ngOnInit() {
     setTimeout(() => this.init.set(false), 1000);
+
+    if (!!this.navigationTabs()?.length) {
+      const lastPath = window.location.href.split("/").at(-1);
+      const indexFound = this.navigationTabs().findIndex(
+        (nt) =>
+          !!nt?.redirect &&
+          lastPath.includes(nt?.redirect?.currentPathNoSlash())
+      );
+
+      if (indexFound !== -1) this.selectedIndex.set(indexFound);
+    }
   }
 
   getTransformByIndex(index: number): string {
@@ -101,7 +118,10 @@ export class NavigationTabComponent implements OnInit {
     this.selectedIndex.set(index);
     this.selectionChange.emit(index);
 
-    this.navigationTabs()?.[index]?.action &&
+    !!this.navigationTabs()?.[index]?.action &&
       this.navigationTabs()?.[index]?.action();
+
+    !!this.navigationTabs()?.[index]?.redirect &&
+      this.navigationTabs()?.[index]?.redirect?.goTo(this.router);
   }
 }

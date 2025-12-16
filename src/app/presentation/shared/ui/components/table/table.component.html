@@ -15,7 +15,7 @@
       <th>
         <div class="center-all column-gap-s">
           <p class="font-text-semibold-s">
-            {{ header.text | translate }}
+            {{ header.text | translate : null : "capitalize" }}
           </p>
           @if(header.isSortable){
           <button
@@ -30,7 +30,7 @@
             (click)="changeOrderBy(header)"
             type="button"
           >
-            <app-icon icon="arrow_downward_outlined" size="l"></app-icon>
+            <app-icon icon="arrow_downward_outlined" size="l" />
           </button>
           }
         </div>
@@ -44,7 +44,7 @@
     <tr>
       @for (header of header(); track $index) {
       <td>
-        <app-item-skeleton height="20"></app-item-skeleton>
+        <app-item-skeleton height="20" />
       </td>
       }
     </tr>
@@ -69,9 +69,17 @@
     </tr>
     }
     <!-- List -->
-    @else {
-    <ng-content select="[body]"></ng-content>
-    }
+    @else { @for(item of items(); track item?.id; let i = $index){
+    <ng-container
+      *ngTemplateOutlet="
+        templateRef();
+        context: {
+          $implicit: item,
+          index: i
+        }
+      "
+    ></ng-container>
+    } }
   </tbody>
   <tfoot>
     <ng-content select="[footer]"></ng-content>
@@ -120,7 +128,9 @@
               [disabledElement]="totalItems() === 0"
               placeholder="{{ pageNumber }}"
               [formControl]="pageControl"
+              [maxValue]="totalPages()"
               hideClearAction
+              [minValue]="1"
               size="sm"
               id="page"
             ></app-input-number>
@@ -169,6 +179,6 @@
     class="action-pagination"
     [opacityElement]="0.4"
   >
-    <app-icon [icon]="icon" size="3xl"></app-icon>
+    <app-icon [icon]="icon" size="3xl" />
   </button>
 </ng-template>

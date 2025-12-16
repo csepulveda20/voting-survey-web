@@ -1,7 +1,83 @@
-<div class="container">
-  <h1>Panel de Votaciones</h1>
-  <button class="button button-primary button-m">Botón Primario</button>
-  <button class="button button-secondary button-m">Botón Secundario</button>
-  <span class="tag tag-primary tag-s">Activo</span>
-  <span class="tag tag-secondary tag-m">Próximamente</span>
+<div class="">
+  <div class="col-xs-12">
+    <!-- Header -->
+    <div class="row margin-bottom-xl">
+      <div class="col-xs-12 col-md-8">
+        <h1 class="font-heading-l">{{ isAdmin ? 'Panel de Administración' : 'Mis Votaciones' }}</h1>
+        <p class="font-text-regular-m color-neutral-600">{{ isAdmin ? 'Gestiona las votaciones de la comunidad' : 'Votaciones asignadas a ti' }}</p>
+      </div>
+      
+      <!-- Admin: Create button -->
+      <div class="col-xs-12 col-md-4 display-flex justify-content-flex-end align-items-center" *ngIf="isAdmin">
+        <button class="button button-secondary button-m width-100" (click)="onCreateVoting()">
+          <span>+ Nueva Votación</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin: Dashboard Summary -->
+    <div class="row margin-bottom-xl" *ngIf="isAdmin">
+      <div class="col-xs-12 col-md-4" *ngFor="let summary of summaryCards">
+        <div class="navigation-card navigation-card-secondary-low navigation-card-m navigation-card-horizontal">
+          <div>
+            <p class="text-semibold-xs color-neutral-600 margin-bottom-2xs">{{ summary.label }}</p>
+            <p class="heading-xl margin-bottom-none">{{ summary.value }}</p>
+          </div>
+          <span class="text-regular-2xl">{{ summary.icon }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="row" *ngIf="loading">
+      <div class="col-xs-12 margin-bottom-m" *ngFor="let item of [1,2,3]">
+        <div class="item-skeleton height-7xl"></div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="row" *ngIf="!loading && votingList.length === 0">
+      <div class="col-xs-12 text-align-center padding-top-5xl padding-bottom-5xl">
+        <div class="text-regular-5xl margin-bottom-l">📊</div>
+        <h3 class="heading-m margin-bottom-s">{{ isAdmin ? 'No hay votaciones creadas' : 'No tienes votaciones asignadas' }}</h3>
+        <p class="text-regular-m color-neutral-600 margin-bottom-xl">
+          {{ isAdmin ? 'Comienza creando tu primera votación' : 'Cuando se te asigne una votación, aparecerá aquí' }}
+        </p>
+        <button class="button button-primary button-m" *ngIf="isAdmin" (click)="onCreateVoting()">
+          <span>Crear Primera Votación</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Voting List -->
+    <div class="row" *ngIf="!loading && votingList.length > 0">
+      <div class="col-xs-12 margin-bottom-m" *ngFor="let voting of votingList">
+        <div class="navigation-card navigation-card-secondary-high navigation-card-m cursor-pointer" (click)="onViewVoting(voting)">
+          <div class="width-100">
+            <div class="display-flex justify-content-space-between align-items-flex-start margin-bottom-m">
+              <h3 class="heading-s margin-bottom-none flex-grow-1">{{ voting.title }}</h3>
+              <span class="tag tag-m margin-left-s" [ngClass]="getStateClass(voting.state)">{{ getStateText(voting.state) }}</span>
+            </div>
+            
+            <div class="display-flex gap-xl margin-bottom-m">
+              <div>
+                <span class="text-semibold-xs color-neutral-500 text-transform-uppercase">Inicio:</span>
+                <p class="text-regular-s color-neutral-700 margin-bottom-none">{{ formatDate(voting.startAt) }}</p>
+              </div>
+              <div>
+                <span class="text-semibold-xs color-neutral-500 text-transform-uppercase">Cierre:</span>
+                <p class="text-regular-s color-neutral-700 margin-bottom-none">{{ formatDate(voting.endAt) }}</p>
+              </div>
+            </div>
+            
+            <div class="border-top-style-solid border-top-width-xs border-color-neutral-200 padding-top-m display-flex justify-content-flex-end">
+              <button class="button button-ghost button-s">
+                {{ isAdmin ? 'Gestionar' : 'Ver Detalles' }} →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

@@ -1,6 +1,5 @@
 import { animate, style, transition, trigger } from "@angular/animations";
 import {
-  OutputEmitterRef,
   Component,
   output,
   input,
@@ -11,13 +10,12 @@ import { IconComponent } from "../icon/icon.component";
 import { isClickFromOmittedElement } from "@shared/services/local/helper.service";
 import { OmitClickDirective } from "@shared/directives/omit-click.directive";
 import { TranslatePipe } from "@shared/pipes/translate.pipe";
-import { TitleCasePipe } from "@angular/common";
 
 @Component({
   selector: "app-notification",
   templateUrl: "./notification.component.html",
   styleUrls: ["./notification.component.scss"],
-  imports: [IconComponent, OmitClickDirective, TranslatePipe, TitleCasePipe],
+  imports: [IconComponent, OmitClickDirective, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [
     trigger("notificationSlide", [

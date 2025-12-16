@@ -1,36 +1,29 @@
+import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
   input,
   output,
-} from "@angular/core";
-import { IconComponent } from "../icon/icon.component";
-import { ButtonComponent } from "../button/button.component";
-import { ImageComponent } from "../image/image.component";
-import { transformBooleanInput } from "@shared/utils/transform-input";
-import { NgClass } from "@angular/common";
-import { TranslatePipe } from "@shared/pipes/translate.pipe";
+} from '@angular/core';
+import { transformBooleanInput } from '@shared/utils/transform-input';
+import { ButtonComponent } from '../button/button.component';
+import { IconComponent } from '../icon/icon.component';
+import { ImageComponent } from '../image/image.component';
 
 export type AlertStatus =
-  | "success"
-  | "warning"
-  | "error"
-  | "info"
-  | "alert"
-  | "panic";
+  | 'success'
+  | 'warning'
+  | 'error'
+  | 'info'
+  | 'alert'
+  | 'panic';
 
 @Component({
-  selector: "app-alert",
-  imports: [
-    ButtonComponent,
-    ImageComponent,
-    IconComponent,
-    TranslatePipe,
-    NgClass,
-  ],
-  templateUrl: "./alert.component.html",
-  styleUrl: "./alert.component.scss",
+  selector: 'app-alert',
+  imports: [ButtonComponent, ImageComponent, IconComponent, NgClass],
+  templateUrl: './alert.component.html',
+  styleUrl: './alert.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AlertComponent {
@@ -47,7 +40,7 @@ export class AlertComponent {
   /**
    * Estado del alert.
    */
-  public status = input<AlertStatus>("alert");
+  public status = input<AlertStatus>('alert');
 
   public inModal = input(false, {
     transform: transformBooleanInput,
@@ -141,11 +134,11 @@ export class AlertComponent {
    * Indica si se debe mostrar el título.
    */
   public statusFormatted = computed(() =>
-    this.status() === "panic"
-      ? "error"
-      : this.status() === "alert"
-      ? "secondary"
-      : this.status()
+    this.status() === 'panic'
+      ? 'error'
+      : this.status() === 'alert'
+        ? 'secondary'
+        : this.status(),
   );
 
   /**
@@ -153,14 +146,14 @@ export class AlertComponent {
    */
   public statusClass = computed(() =>
     this.status()
-      ? `alert-${this.status() === "panic" ? "error" : this.status()}`
-      : ""
+      ? `alert-${this.status() === 'panic' ? 'error' : this.status()}`
+      : '',
   );
 
   /**
    * Imagen del alert.
    */
   public imageAlert = computed(() =>
-    this.status() ? `ALERTS.${this.status().toUpperCase()}` : ""
+    this.status() ? `ALERTS.${this.status().toUpperCase()}` : '',
   );
 }

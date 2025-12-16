@@ -11,11 +11,11 @@
 >
   <div class="step-element-content center-all" [attr.isFirst]="index() === 0">
     @if(type() === 'custom-icon'){
-    <app-icon [icon]="icon()" size="5xl"  @fadeIn></app-icon>
+    <app-icon [icon]="icon()" size="5xl"  @fadeIn />
     }@else{ @if(icon()){
-    <app-icon [icon]="icon()" size="xl"  @fadeIn></app-icon>
+    <app-icon [icon]="icon()" size="xl"  @fadeIn />
     }@else { @if(isFinished()){
-    <app-icon icon="DONE_OUTLINED" size="xl"  @fadeIn></app-icon>
+    <app-icon icon="DONE_OUTLINED" size="xl"  @fadeIn />
     }@else {
     <span class="font-text-regular-m" @fadeIn>
       {{ index() + 1 }}

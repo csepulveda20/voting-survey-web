@@ -10,6 +10,6 @@
 <!-- Estados de carga y error -->
 @if(isLoading()) {
 <div class="content-skeleton" [attr.aria-label]="'Loading icon'">
-  <app-item-skeleton [classes]="iconClass()"></app-item-skeleton>
+  <app-item-skeleton [classes]="iconClass()" />
 </div>
 }

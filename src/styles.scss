@@ -26,3 +26,116 @@
 @import 'app/presentation/shared/styles/components/tooltip';
 @import 'app/presentation/shared/styles/components/slide';
 @import 'app/presentation/shared/styles/components/step';
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+* {
+  font-family: $font-family-base;
+  box-sizing: border-box;
+  outline: none;
+  margin: 0;
+  &::after,
+  &::before {
+    box-sizing: inherit;
+  }
+}
+
+body{
+    padding: 1rem;
+}
+
+body,
+html {
+  background-color: var(--color-content-secondary-inverse);
+  overflow: hidden !important;
+  height: 100%;
+
+  &.overlay-opened {
+    touch-action: none !important;
+    position: fixed;
+    width: 100%;
+  }
+
+  /* Personalizar el scroll para todos los elementos con scroll */
+  ::-webkit-scrollbar {
+    width: 0.625rem; /* Ancho del scroll vertical */
+    height: 0.625rem; /* Altura del scroll horizontal */
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #c1c1c1; /* Color del scroll */
+    border-radius: 0.25rem;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c1c1c1; /* Hover del scroll */
+  }
+
+  ::-webkit-scrollbar-track {
+    box-shadow:
+      0px -1px 0px 0px #f0f0f0 inset,
+      0px 1px 0px 0px #e8e8e8 inset;
+    background: #fafafa; /* Fondo del track */
+    border-radius: 0.25rem;
+  }
+}
+
+.center-all {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.rotate-icon {
+  transition: transform 0.3s ease-in-out;
+  &-activate {
+    transform: rotate(180deg);
+  }
+}
+
+.loading-icon {
+  animation: spin 1s linear infinite;
+}
+
+.text-decoration-href {
+  transition: text-decoration 0.3s ease-in-out;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.text-cut {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.hide-scroll {
+  &::-webkit-scrollbar {
+    width: 0; /* Ancho del scroll vertical */
+    height: 0; /* Altura del scroll horizontal */
+  }
+}
+
+.separator {
+  background-color: var(--color-border-tertiary);
+  height: 1px;
+  width: 100%;
+}
+
+/** Generar propiedades estaticas, se trae del archivo _utilities.scss **/
+@include generate-properties-classes();
+/** Generar clases para ocultar elementos dependiendo la resolución, se trae del archivo _mixins.scss **/
+@include generate-hidden-classes();
+/** Generar clases globales definidas en el figma como border-radius, padding, border-width, etc... Se trae del archivo _global.scss **/
+@include generate-global-classes();
+/** Generar clases de elevación definidas en el figma, Se trae del archivo _global.scss **/
+@include generate-elevation-classes();
+
+/** Inicializar paleta de colores, por el momento solo se usa la paleta light **/
+:root {
+  @include generate-theme();
+  @include generate-theme-tokens();
+  @include generate-theme-utility-classes();
+  @include generate-typography-classes();
+}

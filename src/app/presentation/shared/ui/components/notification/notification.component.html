@@ -8,7 +8,7 @@
 >
   <section class="display-flex align-items-center column-gap-m">
     <p class="font-text-regular-l cl-content-secondary-inverse">
-      {{ message() | translate | titlecase }}
+      {{ message() | translate : null : "capitalize" }}
     </p>
   </section>
   @if(action()){

@@ -1,0 +1,180 @@
+<div class="row">
+  <div class="col-xs-12 col-lg-8">
+    <!-- Header -->
+    <div class="margin-bottom-xl">
+      <h1 class="heading-l margin-bottom-xs">Nueva Votación</h1>
+      <p class="text-regular-m color-neutral-600">Crea una nueva votación para tu comunidad</p>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="votingForm" (ngSubmit)="onSubmit()">
+      <!-- Título -->
+      <div class="form-field margin-bottom-l" [attr.required]="true">
+        <label principal="true" for="title">Título de la votación</label>
+        <div class="form-field-content">
+          <input 
+            id="title"
+            type="text" 
+            formControlName="title"
+            placeholder="Ej: Aprobación de nueva infraestructura"
+            [class.error]="votingForm.get('title')?.invalid && votingForm.get('title')?.touched"
+          />
+        </div>
+        <span class="text-regular-xs color-error" *ngIf="getErrorMessage('title')">
+          {{ getErrorMessage('title') }}
+        </span>
+      </div>
+
+      <!-- Descripción -->
+      <div class="form-field form-field-textarea margin-bottom-l">
+        <label principal="true" for="description">Descripción (opcional)</label>
+        <div class="form-field-content">
+          <textarea 
+            id="description"
+            formControlName="description"
+            rows="3"
+            placeholder="Describe el contexto de la votación..."
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Pregunta -->
+      <div class="form-field margin-bottom-l" [attr.required]="true">
+        <label principal="true" for="question">Pregunta de votación</label>
+        <div class="form-field-content">
+          <input 
+            id="question"
+            type="text" 
+            formControlName="question"
+            placeholder="¿Estás de acuerdo con...?"
+            [class.error]="votingForm.get('question')?.invalid && votingForm.get('question')?.touched"
+          />
+        </div>
+        <span class="text-regular-xs color-error" *ngIf="getErrorMessage('question')">
+          {{ getErrorMessage('question') }}
+        </span>
+      </div>
+
+      <!-- Fechas -->
+      <div class="row margin-bottom-l">
+        <div class="col-xs-12 col-md-6">
+          <div class="form-field" [attr.required]="true">
+            <label principal="true" for="startDate">Fecha de inicio</label>
+            <div class="form-field-content">
+              <input 
+                id="startDate"
+                type="datetime-local" 
+                formControlName="startDate"
+                [class.error]="votingForm.get('startDate')?.invalid && votingForm.get('startDate')?.touched"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="col-xs-12 col-md-6">
+          <div class="form-field" [attr.required]="true">
+            <label principal="true" for="endDate">Fecha de cierre</label>
+            <div class="form-field-content">
+              <input 
+                id="endDate"
+                type="datetime-local" 
+                formControlName="endDate"
+                [class.error]="votingForm.get('endDate')?.invalid && votingForm.get('endDate')?.touched"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="col-xs-12" *ngIf="votingForm.hasError('dateRange') && votingForm.touched">
+          <span class="text-regular-xs color-error">
+            La fecha de cierre debe ser posterior a la fecha de inicio
+          </span>
+        </div>
+      </div>
+
+      <!-- Destinatarios -->
+      <div class="margin-bottom-xl">
+        <div class="margin-bottom-m">
+          <h3 class="heading-s margin-bottom-xs">Destinatarios *</h3>
+          <p class="text-regular-s color-neutral-600">Selecciona quiénes podrán votar</p>
+        </div>
+
+        <!-- Search -->
+        <div class="form-field margin-bottom-m">
+          <div class="form-field-content">
+            <input 
+              type="text" 
+              [(ngModel)]="searchTerm"
+              [ngModelOptions]="{standalone: true}"
+              placeholder="🔍 Buscar por nombre o email..."
+            />
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="display-flex gap-s margin-bottom-m">
+          <button type="button" class="button button-ghost button-s" (click)="selectAllUsers()">
+            Seleccionar todos
+          </button>
+          <button type="button" class="button button-ghost button-s" (click)="clearSelection()">
+            Limpiar selección
+          </button>
+          <span class="text-semibold-s color-brand-500 margin-left-auto">
+            {{ selectedUserIds.length }} seleccionado(s)
+          </span>
+        </div>
+
+        <!-- User list -->
+        <div class="navigation-card navigation-card-secondary-low navigation-card-m">
+          <div class="user-list">
+            <div 
+              class="user-item"
+              *ngFor="let user of filteredUsers"
+              (click)="toggleUserSelection(user.id)"
+            >
+              <div class="checkbox-wrapper">
+                <input 
+                  type="checkbox" 
+                  [checked]="isUserSelected(user.id)"
+                  [id]="'user-' + user.id"
+                  (click)="$event.stopPropagation()"
+                  (change)="toggleUserSelection(user.id)"
+                />
+              </div>
+              <div class="user-info">
+                <p class="text-semibold-s margin-bottom-none">{{ user.name }}</p>
+                <p class="text-regular-xs color-neutral-600 margin-bottom-none">{{ user.email }}</p>
+              </div>
+            </div>
+            <div class="text-align-center padding-l color-neutral-500" *ngIf="filteredUsers.length === 0">
+              <p class="text-regular-s">No se encontraron usuarios</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="display-flex gap-m justify-content-flex-end border-top-style-solid border-top-width-xs border-color-neutral-200 padding-top-l">
+        <button type="button" class="button button-secondary button-m" (click)="onCancel()" [disabled]="loading">
+          Cancelar
+        </button>
+        <button type="submit" class="button button-primary button-m" [disabled]="loading || selectedUserIds.length === 0">
+          <span *ngIf="!loading">Crear Votación</span>
+          <span *ngIf="loading">Creando...</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Sidebar info -->
+  <div class="col-xs-12 col-lg-4">
+    <div class="navigation-card navigation-card-secondary-low navigation-card-m margin-top-2xl">
+      <h4 class="heading-xs margin-bottom-m">💡 Consejos</h4>
+      <ul class="text-regular-s color-neutral-700 tips-list">
+        <li>El título debe ser claro y conciso</li>
+        <li>La descripción ayuda a dar contexto</li>
+        <li>Asegúrate de elegir las fechas correctas</li>
+        <li>Solo los usuarios seleccionados podrán votar</li>
+        <li>Puedes editar la votación antes de que inicie</li>
+      </ul>
+    </div>
+  </div>
+</div>

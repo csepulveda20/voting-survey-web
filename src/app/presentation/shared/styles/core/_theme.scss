@@ -282,6 +282,7 @@ $colors-light: (
   }
 }
 
+
 @mixin generate-theme-tokens() {
   @each $category, $items in $colors-light {
     @each $item in $items {

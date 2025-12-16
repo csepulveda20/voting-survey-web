@@ -1,31 +1,33 @@
 import {
-  Component,
-  OnInit,
   ChangeDetectionStrategy,
-  input,
-  model,
-  output,
+  Component,
+  computed,
+  contentChild,
   DestroyRef,
   inject,
-  computed,
-} from "@angular/core";
+  input,
+  model,
+  OnInit,
+  output,
+  TemplateRef,
+} from '@angular/core';
 
-import { ItemSkeletonComponent } from "@shared/ui/components/item-skeleton/item-skeleton.component";
-import { fadeInCustomAnimation } from "@shared/animations/animations.global";
+import { fadeInCustomAnimation } from '@shared/animations/animations.global';
+import { ItemSkeletonComponent } from '@shared/ui/components/item-skeleton/item-skeleton.component';
 
-import { transformBooleanInput } from "@shared/utils/transform-input";
-import { IGeneric } from "@shared/Core/architecture/interface/generic.interface";
-import { EmptyStateComponent } from "../empty-state/empty-state.component";
-import { ErrorStateComponent } from "../error-state/error-state.component";
-import { createArrayByNumber } from "@shared/services/local/helper.service";
-import { IconComponent } from "../icon/icon.component";
-import { NgClass, NgTemplateOutlet } from "@angular/common";
-import { FormControl, ReactiveFormsModule } from "@angular/forms";
-import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { debounceTime } from "rxjs";
-import { InputNumberComponent } from "@shared/ui/forms/input/input-number/input-number.component";
-import { DisabledElementDirective } from "@shared/directives/disabled-element.directive";
-import { TranslatePipe } from "@shared/pipes/translate.pipe";
+import { NgClass, NgTemplateOutlet } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { IGeneric } from '@shared/Core/architecture/interface/generic.interface';
+import { DisabledElementDirective } from '@shared/directives/disabled-element.directive';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
+import { createArrayByNumber } from '@shared/services/local/helper.service';
+import { InputNumberComponent } from '@shared/ui/forms/input/input-number/input-number.component';
+import { transformBooleanInput } from '@shared/utils/transform-input';
+import { debounceTime } from 'rxjs';
+import { EmptyStateComponent } from '../empty-state/empty-state.component';
+import { ErrorStateComponent } from '../error-state/error-state.component';
+import { IconComponent } from '../icon/icon.component';
 
 export interface TableHeader {
   isAscending?: boolean;
@@ -36,8 +38,8 @@ export interface TableHeader {
 }
 
 @Component({
-  selector: "app-table",
-  templateUrl: "./table.component.html",
+  selector: 'app-table',
+  templateUrl: './table.component.html',
   imports: [
     DisabledElementDirective,
     ItemSkeletonComponent,
@@ -50,13 +52,19 @@ export interface TableHeader {
     IconComponent,
     NgClass,
   ],
-  animations: [fadeInCustomAnimation("fadeIn", { enter: "300ms" })],
+  animations: [fadeInCustomAnimation('fadeIn', { enter: '300ms' })],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TableComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
 
   public createArrayByNumber = createArrayByNumber;
+
+  /**
+   * Template de las opciones
+   * @type {contentChild<TemplateRef<any>>}
+   */
+  public templateRef = contentChild<TemplateRef<any>>(TemplateRef);
 
   public executeEndpoint = output();
   public searchChange = output();
@@ -81,7 +89,7 @@ export class TableComponent implements OnInit {
   });
 
   public totalPages = computed(() =>
-    Math.ceil(this.totalItems() / this.queryParams()?.PageSize)
+    Math.ceil(this.totalItems() / this.queryParams()?.PageSize),
   );
 
   public pageControl = new FormControl();
@@ -91,7 +99,7 @@ export class TableComponent implements OnInit {
       this.searchControl()
         .valueChanges.pipe(
           debounceTime(300),
-          takeUntilDestroyed(this.destroyRef)
+          takeUntilDestroyed(this.destroyRef),
         )
         .subscribe(() => {
           this.queryParams.update((queryParams) => ({
@@ -110,7 +118,7 @@ export class TableComponent implements OnInit {
           let page = value;
 
           if (value > this.totalPages()) {
-            this.pageControl.setValue(this.totalPages(), { emitEvent: false });
+            this.pageControl.setValue(this.totalPages());
             page = this.totalPages();
           }
 
@@ -153,17 +161,17 @@ export class TableComponent implements OnInit {
     let pageNumber = this.queryParams()?.PageNumber;
 
     switch (action) {
-      case "first":
+      case 'first':
         pageNumber = 1;
         break;
-      case "previous":
+      case 'previous':
         pageNumber -= 1;
         break;
-      case "next":
+      case 'next':
         pageNumber += 1;
         break;
-      case "last":
-        pageNumber = Math.ceil(this.totalItems() / this.queryParams()?.PageSize);
+      case 'last':
+        pageNumber = this.totalPages();
         break;
     }
 
